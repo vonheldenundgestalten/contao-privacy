@@ -13,12 +13,12 @@ foreach ($GLOBALS['TL_JAVASCRIPT'] as $jsincludes) {
 
 $GLOBALS['TL_JAVASCRIPT'] = $arrJSFiles;
 
-if (($objRootPage = \PageModel::findByPk($objPage->rootId)) !== null) {
+if (($objRootPage = \Contao\PageModel::findByPk($objPage->rootId)) !== null) {
     $key = $objRootPage->dlh_googlemaps_apikey;
 }
 
 if ($key === null) {
-    $key = \Config::get('dlh_googlemaps_apikey');
+    $key = \Contao\Config::get('dlh_googlemaps_apikey');
 }
 
 ?>
