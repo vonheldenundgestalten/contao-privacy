@@ -28,7 +28,7 @@ if ($objPage->layout && $objLayout = \Contao\LayoutModel::findByPk($objPage->lay
 				$blnShowTagManager = true;
 			}
 
-            if (($strTemplate == 'analytics_matomo' || strpos($strTemplate, 'analytics_matomo_') !== false) && $GLOBALS['privacyShowMatomo'])
+            if (($strTemplate == 'analytics_matomo' || strpos($strTemplate, 'analytics_matomo_') !== false) && ($GLOBALS['privacyShowMatomo'] ?? false))
             {
                 $blnShowAnalyticsMatomo = true;
             }

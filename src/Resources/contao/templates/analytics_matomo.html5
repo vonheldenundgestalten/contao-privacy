@@ -4,7 +4,7 @@
 $MatomoSite = 0;
 $MatomoPath = '//www.example.com/matomo/';
 
-$privacyShowMatomo = $GLOBALS['privacyShowMatomo'];
+$privacyShowMatomo = $GLOBALS['privacyShowMatomo'] ?? false;
 
 // DO NOT EDIT ANYTHING BELOW THIS LINE UNLESS YOU KNOW WHAT YOU ARE DOING!
 if ($MatomoSite !== 0 && '//www.example.com/matomo/' != $MatomoPath && !$this->hasAuthenticatedBackendUser()): ?>
