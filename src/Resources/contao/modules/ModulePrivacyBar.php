@@ -1,12 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace VHUG\Contao\Privacy\Modules;
 
 use Contao\BackendTemplate;
 use Contao\Module;
 use Contao\PageModel;
 use Contao\System;
-use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Front end module "privacyBar".
@@ -27,7 +28,7 @@ class ModulePrivacyBar extends Module
      */
     public function generate()
     {
-        if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest() ?? Request::create('')))
+        if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest())
         {
             $objTemplate = new BackendTemplate('be_wildcard');
             $objTemplate->wildcard = '### ' . strtoupper($GLOBALS['TL_LANG']['FMD']['privacyBar'][0]) . ' ###';
@@ -44,15 +45,16 @@ class ModulePrivacyBar extends Module
 
     protected function compile()
     {
+        $GLOBALS['TL_CSS'][] = 'bundles/contaoprivacy/css/privacy.scss|static';
         $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/contaoprivacy/js/privacy.js';
 
         global $objPage;
-        
+
         // if the fallback language and the current page language are the same -> use the selected page
         $objPagePrivacy = PageModel::findById($this->privacyDataProtectionPage);
         if(isset($objPage->languageMain) && $objPage->rootFallbackLanguage != $GLOBALS['TL_LANGUAGE']) {
             $objPagesPrivacy = PageModel::findBy(array('languageMain=?'), array($this->privacyDataProtectionPage));
-            
+
             foreach($objPagesPrivacy as $objPagePrivacy){
                 if($objPagePrivacy->rootLanguage == $GLOBALS['TL_LANGUAGE']){
                     break;
@@ -61,7 +63,7 @@ class ModulePrivacyBar extends Module
         }
 
         $strLink = '<a href="'.$objPagePrivacy->getFrontendUrl().'">'.$GLOBALS['TL_LANG']['PRIVACY']['BAR']['dataProtection'].'</a>';
-		
+
 		$this->Template->content = sprintf($GLOBALS['TL_LANG']['PRIVACY']['BAR']['info'], $strLink);
     }
 }

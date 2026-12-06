@@ -1,0 +1,60 @@
+{% extends '@Contao/block_unsearchable.html.twig' %}
+
+{% block content %}
+
+{% set src = src|replace({'https://www.youtube.com': 'https://www.youtube-nocookie.com'}) %}
+{% do csp_source('frame-src', src) %}
+
+<figure class="video_container">
+    <div class="youtube-video-block  {% if aspect %}ratio-{{ aspect }} {% endif %}" style="display: none;">
+
+        {% if splashImage %}
+            <a id="splashImage_{{ id }}" class="youtube-poster-image" href="{{ src }}">
+                {{ include('@Contao/picture_default.html.twig', splashImage.picture, false) }}
+                <svg class="video-play-icon" width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 48,0 C 21.561,0 0,21.582 0,48 0,74.439 21.582,96 48,96 74.439,96 96,74.418 96,48 96,21.561 74.418,0 48,0 Z m 0,90.375 C 24.639,90.375 5.625,71.364 5.625,48 5.625,24.636 24.639,5.625 48,5.625 71.361,5.625 90.375,24.639 90.375,48 90.375,71.361 71.364,90.375 48,90.375 Z" />
+                <path d="M 35.25,76.875 76.875,49.125 35.25,21.375 Z" />
+                </svg>
+            </a>
+            <script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
+                document.getElementById('splashImage_{{ id|e('js') }}').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var iframe = document.createElement('iframe');
+                    iframe.src = this.href;
+                    iframe.width = '{{ width|e('js') }}';
+                    iframe.height = '{{ height|e('js') }}';
+                    iframe.setAttribute('allowfullscreen', '');
+                    this.parentNode.replaceChild(iframe, this);
+
+                    setTimeout(function() {
+                        iframe.src += "?autoplay=1";
+                        iframe.contentWindow.postMessage('{"event":"command","func":"' + 'playVideo' + '","args":""}', '*');
+                    }, 1000);
+                });
+            </script>
+
+        {% else %}
+            <iframe{{ (size)|raw }} data-src="{{ src }}" allowfullscreen></iframe>
+        {% endif %}
+
+
+    </div>
+
+    {% if caption %}
+        <figcaption class="caption">{{ caption|insert_tag_html }}</figcaption>
+    {% endif %}
+
+    <!-- Privacy -->
+    <div class="privacy-youtube-question-block ratio-{{ aspect }}">
+        <div class="youtube-question-block">
+            <p>{{ 'PRIVACY.youtubeLoadQuestion'|trans({}, 'contao_default') }}</p>
+
+            <button id="load-youtube">{{ 'PRIVACY.youtubeLoadButton'|trans({}, 'contao_default') }}</button>
+            <button class="open-privacy-settings">{{ 'PRIVACY.youtubeEditPrivacy'|trans({}, 'contao_default') }}</button>
+        </div>
+    </div>
+
+    <button class="open-privacy-btn open-privacy-settings btn-privacy" style="display: none;">{{ 'PRIVACY.changePrivacySettings'|trans({}, 'contao_default') }}</button>
+</figure>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends '@Contao/block_unsearchable.html.twig' %}
+
+{% block content %}
+    {% set parts = src|split('#', 2) %}
+    {% set src = parts[0] ~ ('?' in parts[0] ? '&' : '?') ~ 'dnt=true' %}
+    {% if parts[1] is defined %}
+        {% set src = src ~ '#' ~ parts[1] %}
+    {% endif %}
+    {% do csp_source('frame-src', src) %}
+
+<figure class="video_container">
+    {% if aspect %}
+    <div class="responsive ratio-{{ aspect }} vimeo-video-block" style="display: none;">
+    {% endif %}
+
+    {% if splashImage %}
+        <a id="splashImage_{{ id }}" href="{{ src }}">
+            {{ include('@Contao/picture_default.html.twig', splashImage.picture, false) }}
+        </a>
+        <script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
+            document.getElementById('splashImage_{{ id|e('js') }}').addEventListener('click', function (e) {
+                e.preventDefault();
+                var iframe = document.createElement('iframe');
+                iframe.src = this.href;
+                iframe.width = '{{ width|e('js') }}';
+                iframe.height = '{{ height|e('js') }}';
+                iframe.setAttribute('allowfullscreen', '');
+                this.parentNode.replaceChild(iframe, this);
+            });
+        </script>
+    {% else %}
+        <iframe{{ (size)|raw }} data-src="{{ src }}" allowfullscreen></iframe>
+    {% endif %}
+
+    {% if aspect %}
+    </div>
+    {% endif %}
+    {% if caption %}
+        <figcaption class="caption">{{ caption|insert_tag_html }}</figcaption>
+    {% endif %}
+
+    <!-- Privacy -->
+    <div class="privacy-vimeo-question-block ratio-{{ aspect }}">
+        <div class="vimeo-question-block">
+            <p>{{ 'PRIVACY.vimeoLoadQuestion'|trans({}, 'contao_default') }}</p>
+
+            <button id="load-vimeo">{{ 'PRIVACY.vimeoLoadButton'|trans({}, 'contao_default') }}</button>
+            <button class="open-privacy-settings">{{ 'PRIVACY.vimeoEditPrivacy'|trans({}, 'contao_default') }}</button>
+        </div>
+    </div>
+
+    <button class="open-privacy-btn open-privacy-settings btn-privacy" style="display: none;">{{ 'PRIVACY.changePrivacySettings'|trans({}, 'contao_default') }}</button>
+</figure>
+
+{% endblock %}

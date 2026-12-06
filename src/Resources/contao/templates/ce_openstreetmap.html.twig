@@ -1,0 +1,27 @@
+{% do csp_source('frame-src', 'https://www.openstreetmap.org') %}
+
+<div class="openstreetmap-container">
+    <div class="{{ class }} block" {{ (cssID)|raw }}{% if style %} style="{{ style }}"{% endif %} >
+        <div class="open-street-map-block">
+            <iframe style="border: 1px solid black;"
+                    data-src="//www.openstreetmap.org/export/embed.html?bbox={{ lngRight }}%2C{{ latBottom }}%2C{{ lngLeft }}%2C{{ latTop }}&amp;layer=mapnik&amp;marker={{ markerLat }}%2C{{ markerLng }}"
+                    width="{{ osmWidth }}"
+                    height="{{ osmHeight }}"
+                    frameborder="0"
+                    marginwidth="0"
+                    marginheight="0"
+                    scrolling="no">
+            </iframe>
+        </div>
+
+        <div class="map-question-block">
+            <p>{{ 'PRIVACY.openStreetMapLoadQuestion'|trans({}, 'contao_default') }}</p>
+            <button id="load-open-street-map"
+                    value="show-map" class="btn-privacy">{{ 'PRIVACY.openStreetMapLoadQuestionYes'|trans({}, 'contao_default') }}</button>
+            <button class="open-privacy-settings btn-privacy">{{ 'PRIVACY.openStreetMapLoadQuestionEditPrivacy'|trans({}, 'contao_default') }}</button>
+        </div>
+
+    </div>
+
+    <button class="open-privacy-btn open-privacy-settings btn-privacy" style="display: none;">{{ 'PRIVACY.changePrivacySettings'|trans({}, 'contao_default') }}</button>
+</div>

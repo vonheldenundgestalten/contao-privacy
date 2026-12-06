@@ -1,0 +1,181 @@
+{% do csp_source('script-src', 'https://maps.googleapis.com') %}
+
+{% set key = privacy_google_maps_key() %}
+
+<!-- indexer::stop -->
+<div class="map-container">
+    <div class="{{ class }}  block"{{ (cssID)|raw }}{% if style %} style="{{ style }}"{% endif %}>
+
+        {% if headline %}
+            <{{ hl }}>{{ headline }}</{{ hl }}>
+        {% endif %}
+
+        <div class="dlh_googlemap block" id="dlh_googlemap_{{ map['id'] }}"
+             style="width:{{ map['mapSize'][0] ?: '100%' }};height:{{ map['mapSize'][1] ?: 'auto; padding-bottom:56.25%;' }}">
+
+            <noscript><p>{{ (map['staticMapNoscript'] ? map['staticMap'] : labels['noscript'])|raw }}</p>
+            </noscript>
+        </div>
+
+        <div class="map-question-block">
+            <p>{{ 'PRIVACY.googleMapsLoadQuestion'|trans({}, 'contao_default') }}</p>
+            <button id="load-google-map"
+                    value="show-map">{{ 'PRIVACY.googleMapsLoadQuestionYes'|trans({}, 'contao_default') }}</button>
+            <button class="open-privacy-settings ">{{ 'PRIVACY.googleMapsLoadQuestionEditPrivacy'|trans({}, 'contao_default') }}</button>
+        </div>
+
+        <script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
+
+            var gmapInit = false;
+
+            var nTimer{{ map['id'] }} = setInterval(function () {
+                if (localStorage.getItem('contaoPrivacy.enabledGmap')) {
+                    if (gmapInit !== true) {
+
+                        var script = document.createElement('script');
+                        script.src = 'https://maps.googleapis.com/maps/api/js?key={{ key|e('js') }}';
+                        script.defer = 1;
+                        script.async = 1;
+                        document.body.appendChild(script);
+
+                        gmapInit = true;
+                    }
+
+                    if (typeof google === 'object' && typeof google.maps === 'object') {
+
+                        clearInterval(nTimer{{ map['id'] }});
+
+                        function gmap{{ map['id'] }}_initialize() {
+                            var gmap{{ map['id'] }}_Options = {
+
+                                zoom: {{ map['zoom'] }}
+                                , center: new google.maps.LatLng({{ map['center'] }})
+                                , mapTypeId: google.maps.MapTypeId.{{ map['mapTypeId'] }}
+                                , draggable: {{ map['draggable'] }}
+                                , disableDoubleClickZoom: {{ map['disableDoubleClickZoom'] }}
+                                , scrollwheel: {{ map['scrollwheel'] }}
+
+                                {% if map['useMapTypeControl'] %}
+                                , mapTypeControl: true
+                                , mapTypeControlOptions: {
+                                    style: google.maps.MapTypeControlStyle.{{ map['mapTypeControlStyle'] }}
+                                    , position: google.maps.ControlPosition.{{ map['mapTypeControlPos'] }}
+                                    {% if map['mapTypesAvailable'] is iterable %}
+                                    , mapTypeIds: [
+                                        {% for mapType in map['mapTypesAvailable'] %}
+                                        {% if not loop.first %},{% endif %}google.maps.MapTypeId.{{ mapType }}
+                                        {% endfor %}
+                                    ]
+                                    {% endif %}
+                                }
+                                {% else %}
+                                , mapTypeControl: false
+                                {% endif %}
+
+
+                                {% if map['useOverviewMapControl'] %}
+                                , overviewMapControl: true
+                                , overviewMapControlOptions: {
+                                    opened: {{ map['overviewMapControlOpened'] ? 'true' : 'false' }}
+                                }
+                                {% else %}
+                                , overviewMapControl: false
+                                {% endif %}
+
+
+                                {% if map['useStreetViewControl'] %}
+                                , streetViewControl: true
+                                , streetViewControlOptions: {
+                                    position: google.maps.ControlPosition.{{ map['streetViewControlPos'] }}
+                                }
+                                {% else %}
+                                , streetViewControl: false
+                                {% endif %}
+
+
+                                {% if map['useRotateControl'] %}
+                                , rotateControl: true
+                                , rotateControlOptions: {
+                                    position: google.maps.ControlPosition.{{ map['rotateControlPos'] }}
+                                }
+                                {% else %}
+                                , rotateControl: false
+                                {% endif %}
+
+
+                                {% if map['usePanControl'] %}
+                                , panControl: true
+                                , panControlOptions: {
+                                    position: google.maps.ControlPosition.{{ map['panControlPos'] }}
+                                }
+                                {% else %}
+                                , panControl: false
+                                {% endif %}
+
+
+                                {% if map['useZoomControl'] %}
+                                , zoomControl: true
+                                , zoomControlOptions: {
+                                    style: google.maps.ZoomControlStyle.{{ map['zoomControlStyle'] }},
+                                    position: google.maps.ControlPosition.{{ map['zoomControlPos'] }}
+                                }
+                                {% else %}
+                                , zoomControl: false
+                                {% endif %}
+
+
+                                {% if map['useScaleControl'] %}
+                                , scaleControl: true
+                                , scaleControlOptions: {
+                                    position: google.maps.ControlPosition.{{ map['scaleControlPos'] }}
+                                }
+                                {% else %}
+                                , scaleControl: false
+                                {% endif %}
+
+
+                                {% if map['parameter'] %}
+                                , {{ (map['parameter'])|raw }}
+                                {% endif %}
+
+                            };
+
+                            google.maps.event.addDomListener(window, 'resize', function () {
+                                var center = gmap{{ map['id'] }}.getCenter();
+
+                                google.maps.event.trigger(gmap{{ map['id'] }}, 'resize');
+                                gmap{{ map['id'] }}.setCenter(center);
+                            });
+
+                            var gmap{{ map['id'] }} = new google.maps.Map(document.getElementById("dlh_googlemap_{{ map['id'] }}"), gmap{{ map['id'] }}_Options);
+                            var gmap{{ map['id'] }}_markers = [];
+
+                            {% if map.moreParameter %}{{ map.moreParameter|raw }}{% endif %}
+
+                            {% for element in map.elements %}{{ element.parsed|raw }}{% endfor %}
+
+                            if (window.gmap{{ map['id'] }}_dynmap) {
+                                gmap{{ map['id'] }}_dynmap(gmap{{ map['id'] }});
+                            }
+
+                            {% if map['useClusterer'] %}
+                            var gmap{{ map['id'] }}_markerCluster = new MarkerClusterer(gmap{{ map['id'] }}, gmap{{ map['id'] }}_markers, {imagePath: '{{ map['clusterImg']|e('js') }}/m'});
+                            {% endif %}
+
+                            {% if tabs %}{{ map.tabsCode|raw }}{% endif %}
+                        }
+
+                        gmap{{ map['id'] }}_initialize();
+
+                    }
+
+                }
+
+            }, 250);
+        </script>
+    </div>
+
+    <button class="open-privacy-btn open-privacy-settings" style="display: none;">{{ 'PRIVACY.changePrivacySettings'|trans({}, 'contao_default') }}</button>
+</div>
+
+<!-- indexer::continue -->

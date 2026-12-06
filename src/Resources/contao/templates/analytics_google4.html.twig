@@ -1,22 +1,13 @@
-<?php
+{% set GoogleAnalyticsId = GoogleAnalyticsId|default('XXXXX') %}
 
-/**
- * To use this script, please fill in your Google Analytics ID below
- */
-$GoogleAnalyticsId = 'XXXXX';
-
-/**
- * DO NOT EDIT ANYTHING BELOW THIS LINE UNLESS YOU KNOW WHAT YOU ARE DOING!
- * if ($GoogleAnalyticsId != 'UA-XXXXX-X' && !BE_USER_LOGGED_IN && sha1(session_id() . (!Config::get('disableIpCheck') ? Environment::get('ip') : '') . 'BE_USER_AUTH') != Input::cookie('BE_USER_AUTH')):
- */
-if ('XXXXX' != $GoogleAnalyticsId && !$this->hasAuthenticatedBackendUser()): ?>
-    <script>
+{% if GoogleAnalyticsId != 'XXXXX' and not contao.has_backend_user() %}
+    <script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
         document.addEventListener('DOMContentLoaded', function() {
             if (localStorage.getItem('contaoPrivacy.enabledAnalytics')) {
                 // Create the GA4 script element
                 var ga4Script = document.createElement('script');
                 ga4Script.async = true;
-                ga4Script.src = 'https://www.googletagmanager.com/gtag/js?id=<?= $GoogleAnalyticsId ?>';
+                ga4Script.src = 'https://www.googletagmanager.com/gtag/js?id={{ GoogleAnalyticsId|e('js') }}';
                 // Append the GA4 script to the placeholder element
                 document.body.appendChild(ga4Script);
 
@@ -26,8 +17,8 @@ if ('XXXXX' != $GoogleAnalyticsId && !$this->hasAuthenticatedBackendUser()): ?>
                   dataLayer.push(arguments);
                 }
                 gtag('js', new Date());
-                gtag('config', '<?= $GoogleAnalyticsId ?>', {'anonymize_ip': true});
+                gtag('config', '{{ GoogleAnalyticsId|e('js') }}', {'anonymize_ip': true});
             }
         });
     </script>
-<?php endif; ?>
+{% endif %}

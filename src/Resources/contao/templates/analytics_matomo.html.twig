@@ -1,0 +1,31 @@
+{% set MatomoSite = MatomoSite|default(0) %}
+{% set MatomoPath = MatomoPath|default('//www.example.com/matomo/') %}
+{% set privacyShowMatomo = privacy_matomo_requires_consent() %}
+
+{% if MatomoSite != 0 and MatomoPath != '//www.example.com/matomo/' and not contao.has_backend_user() %}
+
+    <script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
+        {% if privacyShowMatomo %}
+        if (localStorage.getItem('contaoPrivacy.enabledAnalyticsMatomo')) {
+        {% endif %}
+
+            var _paq = window._paq = window._paq || [];
+            _paq.push(['trackPageView']);
+            _paq.push(['enableLinkTracking']);
+            (function () {
+                var u = '{{ MatomoPath|e('js') }}';
+                _paq.push(['setTrackerUrl', u + 'matomo.php']);
+                _paq.push(['setSiteId', '{{ MatomoSite|e('js') }}']);
+                var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+                g.async = true;
+                g.defer = true;
+                g.src = u + 'matomo.js';
+                s.parentNode.insertBefore(g, s);
+            })();
+
+        {% if privacyShowMatomo %}
+        }
+        {% endif %}
+    </script>
+
+{% endif %}

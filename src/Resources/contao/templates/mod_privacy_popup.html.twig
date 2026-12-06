@@ -1,0 +1,394 @@
+{% set empty = not (showGoogleAnalytics or showMatomoAnalytics or showTagManager or privacyShowLeadLab or privacyShowYouTube or privacyShowGoogleMaps or privacyShowMapbox or privacyShowOpenStreetMap or privacyShowVimeo) %}
+
+<div id="privacy-settings">
+    <div class="innerbox">
+        <span class="icomoon-close-icon close-privacy"><svg xmlns="http://www.w3.org/2000/svg" class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1"><path d="M451.669333 512L55.108267 908.544a42.7776 42.7776 0 0 0 0 60.330667 42.7776 42.7776 0 0 0 60.330666 0L512 572.356267l396.544 396.561066c16.597333 16.597333 43.776 16.597333 60.330667 0 16.597333-16.597333 16.597333-43.776 0-60.373333L572.347733 512l396.561067-396.544c16.597333-16.597333 16.597333-43.776 0-60.330667-16.597333-16.597333-43.776-16.597333-60.373333 0L512 451.6608 115.456 55.125333a42.7776 42.7776 0 0 0-60.330667 0 42.7776 42.7776 0 0 0 0 60.330667L451.669333 512z"/></svg></span>
+
+        <!-- MAIN -->
+        <div class="privacy-settings-main">
+
+
+            <div class="left-col">
+                <h3>{{ 'PRIVACY.POPUP.privacySettings'|trans({}, 'contao_default') }}</h3>
+                <p>{{ 'PRIVACY.POPUP.moreInfo'|trans({}, 'contao_default') }} <a href="{{ insert_tag('link_url::' ~ privacyDataProtectionPage) }}">{{ 'PRIVACY.POPUP.dataProtection'|trans({}, 'contao_default') }}</a>.</p>
+                <p id="privacy-popup-history-show" class="toggle-history">{{ 'PRIVACY.POPUP.history.show'|trans({}, 'contao_default') }}</p>
+            </div>
+
+            <div class="right-col">
+
+                {% if empty %}
+                    <h4>{{ 'PRIVACY.POPUP.noFeedbackHeadline'|trans({}, 'contao_default') }}</h4>
+                    <p class="content-empty">{{ 'PRIVACY.POPUP.noFeedbackText'|trans({}, 'contao_default') }}</p>
+                {% endif %}
+
+                {% if showGoogleAnalytics or showMatomoAnalytics or showTagManager or privacyShowLeadLab or privacyShowFacebookPixel %}
+                    <h4 class="tools">{{ 'PRIVACY.POPUP.analysisToolsAndAdvertising'|trans({}, 'contao_default') }}</h4>
+                {% endif %}
+
+                {% if showGoogleAnalytics %}
+                    <!-- GOOGLE ANALYTICS -->
+                    <section class="accordion-item">
+
+                        <p class="g-analytics status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Google Analytics</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-g-analytics" id="g-analytics-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true" >
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-analytics">{{ 'PRIVACY.POPUP.analytics'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if showMatomoAnalytics %}
+                    <!-- MATOMO ANALYTICS -->
+                     <section class="accordion-item">
+
+                        <p class="matomo-analytics status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Matomo Analytics</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-matomo-analytics" id="matomo-analytics-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-analytics">{{ 'PRIVACY.POPUP.analyticsMatomo'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if showTagManager %}
+                    <!-- GOOGLE TAG MANAGER -->
+                    <section class="accordion-item">
+
+                        <p class="g-tagmanager status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Google Tagmanager</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-g-tagmanager" id="g-tagmanager-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-tagmanager">{{ 'PRIVACY.POPUP.tagmanager'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if privacyShowLeadLab %}
+                    <!-- LEADLAB -->
+                    <section class="accordion-item">
+
+                        <p class="leadlab status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Leadlab</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-leadlab" id="leadlab-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-leadlab">{{ 'PRIVACY.POPUP.leadlab'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if privacyShowFacebookPixel %}
+                    <!-- FACEBOOK PIXEL -->
+                    <section class="accordion-item">
+
+                        <p class="facebook-pixel status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Facebook Pixel</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-facebook-pixel" id="facebook-pixel-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-facebookpixel">{{ 'PRIVACY.POPUP.facebookpixel'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if privacyShowGoogleMaps or privacyShowYouTube or privacyShowMapbox or privacyShowOpenStreetMap or privacyShowVimeo %}
+                    <h4 class="tools">{{ 'PRIVACY.POPUP.pluginsAndTools'|trans({}, 'contao_default') }}</h4>
+                {% endif %}
+
+                {% if privacyShowGoogleMaps %}
+                    <!-- GOOGLE MAPS -->
+                    <section class="accordion-item">
+
+                        <p class="g-maps status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Google Maps</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-g-maps" id="g-maps-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                             </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content " role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-gmaps">{{ 'PRIVACY.POPUP.maps'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if privacyShowMapbox %}
+                    <!-- MAPBOX -->
+                   <section class="accordion-item">
+
+                        <p class="mapbox status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Mapbox</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-mapbox" id="mapbox-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-mapbox">{{ 'PRIVACY.POPUP.mapbox'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if privacyShowOpenStreetMap %}
+                    <!-- OPEN STREET MAP -->
+                   <section class="accordion-item">
+
+                        <p class="open-street-map status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Open Street Map</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-open-street-map" id="open-street-map-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-open-street-map">{{ 'PRIVACY.POPUP.openStreetMap'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if privacyShowYouTube %}
+                    <!-- YOUTUBE -->
+                    <section class="accordion-item">
+
+                        <p class="youtube status-line accordion-heading">
+                            <span class="acc-title acc-toggler">YouTube</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-youtube" id="youtube-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                                <!-- Explanation -->
+                                <p class="content-youtube">{{ 'PRIVACY.POPUP.youTube'|trans({}, 'contao_default') }}</p>
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% if privacyShowVimeo %}
+                    <!-- VIMEO -->
+                    <section class="accordion-item">
+
+                        <p class="vimeo status-line accordion-heading">
+                            <span class="acc-title acc-toggler">Vimeo</span>
+                            <span class="switch-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" name="privacy-vimeo" id="vimeo-control">
+                                    <span class="switch-btn"></span>
+                                </label>
+                                <span class="status-disabled">
+                                {{ 'PRIVACY.POPUP.currentlyInactive'|trans({}, 'contao_default') }}
+                                </span>
+                                <span class="status-enabled">
+                                {{ 'PRIVACY.POPUP.currentlyActive'|trans({}, 'contao_default') }}
+                                </span>
+                            </span>
+
+                            <span class="icon-arrow acc-toggler"></span>
+                        </p>
+
+                        <div class="accordion-content" role="tabpanel" aria-hidden="true">
+                            <div class="accordion-inner">
+
+                            <!-- Explanation -->
+                            <p class="content-vimeo">{{ 'PRIVACY.POPUP.vimeo'|trans({}, 'contao_default') }}</p>
+
+
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="privacy-settings-history" style="display: none;">
+            <div class="left-col">
+                <h3>{{ 'PRIVACY.POPUP.history.title'|trans({}, 'contao_default') }}</h3>
+                <p>{{ 'PRIVACY.POPUP.history.description'|trans({}, 'contao_default') }}</p>
+                <p id="privacy-popup-history-back-to-main"  class="toggle-history">{{ 'PRIVACY.POPUP.history.backToMain'|trans({}, 'contao_default') }}</p>
+            </div>
+
+            <div class="right-col">
+                <table id="privacy-history-table"></table>
+            </div>
+
+            <div id="privacy-history-labels" style="display: none;">
+                <p id="all1">{{ 'PRIVACY.POPUP.history.all1'|trans({}, 'contao_default') }}</p>
+                <p id="all0">{{ 'PRIVACY.POPUP.history.all0'|trans({}, 'contao_default') }}</p>
+                <p id="analytics1">{{ 'PRIVACY.POPUP.history.analytics1'|trans({}, 'contao_default') }}</p>
+                <p id="analytics0">{{ 'PRIVACY.POPUP.history.analytics0'|trans({}, 'contao_default') }}</p>
+                <p id="analyticsMatomo1">{{ 'PRIVACY.POPUP.history.analyticsMatomo1'|trans({}, 'contao_default') }}</p>
+                <p id="analyticsMatomo0">{{ 'PRIVACY.POPUP.history.analyticsMatomo0'|trans({}, 'contao_default') }}</p>
+                <p id="tagManager1">{{ 'PRIVACY.POPUP.history.tagManager1'|trans({}, 'contao_default') }}</p>
+                <p id="tagManager0">{{ 'PRIVACY.POPUP.history.tagManager0'|trans({}, 'contao_default') }}</p>
+                <p id="leadlab1">{{ 'PRIVACY.POPUP.history.leadlab1'|trans({}, 'contao_default') }}</p>
+                <p id="leadlab0">{{ 'PRIVACY.POPUP.history.leadlab0'|trans({}, 'contao_default') }}</p>
+                <p id="facebookPixel1">{{ 'PRIVACY.POPUP.history.facebookPixel1'|trans({}, 'contao_default') }}</p>
+                <p id="facebookPixel0">{{ 'PRIVACY.POPUP.history.facebookPixel0'|trans({}, 'contao_default') }}</p>
+                <p id="gmap1">{{ 'PRIVACY.POPUP.history.gmap1'|trans({}, 'contao_default') }}</p>
+                <p id="gmap0">{{ 'PRIVACY.POPUP.history.gmap0'|trans({}, 'contao_default') }}</p>
+                <p id="mapbox1">{{ 'PRIVACY.POPUP.history.mapbox1'|trans({}, 'contao_default') }}</p>
+                <p id="mapbox0">{{ 'PRIVACY.POPUP.history.mapbox0'|trans({}, 'contao_default') }}</p>
+                <p id="youTube1">{{ 'PRIVACY.POPUP.history.youTube1'|trans({}, 'contao_default') }}</p>
+                <p id="youTube0">{{ 'PRIVACY.POPUP.history.youTube0'|trans({}, 'contao_default') }}</p>
+                <p id="vimeo1">{{ 'PRIVACY.POPUP.history.vimeo1'|trans({}, 'contao_default') }}</p>
+                <p id="vimeo0">{{ 'PRIVACY.POPUP.history.vimeo0'|trans({}, 'contao_default') }}</p>
+                <p id="openStreetMap1">{{ 'PRIVACY.POPUP.history.openStreetMap1'|trans({}, 'contao_default') }}</p>
+                <p id="openStreetMap0">{{ 'PRIVACY.POPUP.history.openStreetMap0'|trans({}, 'contao_default') }}</p>
+            </div>
+        </div>
+    </div>
+</div>

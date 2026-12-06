@@ -1,17 +1,8 @@
-<?php
+{% set FacebookPixelId = FacebookPixelId|default('PixelID') %}
 
-/**
- * To use this script, please fill in your Facebook / Meta Pixel ID below
- */
-
-$FacebookPixelId = 'PixelID';
-
-/**
- * DO NOT EDIT ANYTHING BELOW THIS LINE UNLESS YOU KNOW WHAT YOU ARE DOING!
- */
-if ($FacebookPixelId != 'PixelID' && !BE_USER_LOGGED_IN && !$this->hasAuthenticatedBackendUser()): ?>
-    <script>
-        if (localStorage.getItem('contaoPrivacy.enabledFacebookPixel')) {          
+{% if FacebookPixelId != 'PixelID' and not contao.has_backend_user() %}
+    <script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
+        if (localStorage.getItem('contaoPrivacy.enabledFacebookPixel')) {
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -20,8 +11,8 @@ if ($FacebookPixelId != 'PixelID' && !BE_USER_LOGGED_IN && !$this->hasAuthentica
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window,document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '<?= $FacebookPixelId ?>');
+            fbq('init', '{{ FacebookPixelId|e('js') }}');
             fbq('track', 'PageView');
         }
     </script>
-<?php endif; ?>
+{% endif %}
