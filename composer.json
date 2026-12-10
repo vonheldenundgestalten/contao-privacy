@@ -22,7 +22,7 @@
     ],
     "require": {
         "contao/core-bundle": "^6.1",
-        "vonheldenundgestalten/contao-basic": "^5.3.8"
+        "vonheldenundgestalten/contao-basic": "^5.3.8 || ^6.0"
     },
     "require-dev": {
         "contao/manager-plugin": "^2.3"
