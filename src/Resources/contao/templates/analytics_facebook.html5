@@ -9,7 +9,7 @@ $FacebookPixelId = 'PixelID';
 /**
  * DO NOT EDIT ANYTHING BELOW THIS LINE UNLESS YOU KNOW WHAT YOU ARE DOING!
  */
-if ($FacebookPixelId != 'PixelID' && !BE_USER_LOGGED_IN && !$this->hasAuthenticatedBackendUser()): ?>
+if ($FacebookPixelId != 'PixelID' && !$this->hasAuthenticatedBackendUser()): ?>
     <script>
         if (localStorage.getItem('contaoPrivacy.enabledFacebookPixel')) {          
             !function(f,b,e,v,n,t,s)
